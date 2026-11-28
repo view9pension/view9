@@ -43,9 +43,15 @@
         <a href="#guide" class="hover:text-sky-600 transition">애견동반·이용안내</a>
         <a href="#location" class="hover:text-sky-600 transition">오시는 길</a>
       </nav>
+      <div class="flex items-center gap-2">
+        <button onclick="sharePage()" type="button"
+                class="border border-sky-200 bg-sky-50 hover:bg-sky-100 text-sky-800 text-xs sm:text-sm font-bold px-3 py-2 rounded-full transition whitespace-nowrap">
+          공유
+        </button>
       <a href="#booking" class="ocean-gradient text-white text-sm font-bold px-4 py-2 rounded-full shadow-sm hover:opacity-95 transition">
         실시간 예약하기
       </a>
+        </div>
     </div>
   </header>
 
@@ -202,6 +208,14 @@
            class="bg-sky-950/40 border border-white/30 text-white font-bold px-8 py-4 rounded-full hover:bg-sky-950/60 transition text-base">
           네이버 지도로 위치 보기
         </a>
+      </div>
+      <!-- 도로명 주소 원클릭 복사 박스 -->
+      <div class="mt-6 inline-flex flex-wrap items-center justify-center gap-2.5 bg-sky-950/35 border border-white/20 rounded-2xl px-5 py-3 text-xs sm:text-sm">
+        <span id="pension-address" class="text-sky-50 font-medium">인천광역시 강화군 화도면 해안남로 2709-8</span>
+        <button onclick="copyAddress()" type="button"
+                class="bg-white text-sky-900 font-bold px-3 py-1.5 rounded-lg hover:bg-sky-50 transition whitespace-nowrap">
+          주소 복사
+        </button>
       </div>
     </div>
   </section>
@@ -407,6 +421,68 @@
         e.preventDefault();
       }
     }, true);
+    // 안내 메시지(토스트) 표시
+    function showToast(msg) {
+      let toast = document.getElementById('toast-msg');
+      if (!toast) {
+        toast = document.createElement('div');
+        toast.id = 'toast-msg';
+        toast.className = 'fixed top-20 left-1/2 -translate-x-1/2 z-50 bg-slate-900/90 text-white text-xs sm:text-sm font-bold px-5 py-3 rounded-full shadow-xl transition-opacity duration-300 whitespace-nowrap';
+        document.body.appendChild(toast);
+      }
+      toast.textContent = msg;
+      toast.style.opacity = '1';
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => {
+        toast.style.opacity = '0';
+      }, 2200);
+    }
+
+    function copyTextSafe(text, successMsg) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(successMsg);
+        }).catch(() => {
+          fallbackCopy(text, successMsg);
+        });
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+      showToast(successMsg);
+    }
+
+    // 도로명 주소 원클릭 복사
+    function copyAddress() {
+      const addrEl = document.getElementById('pension-address');
+      const address = addrEl ? addrEl.textContent.trim() : '';
+      if (!address) return;
+      copyTextSafe(address, '도로명 주소가 복사되었습니다.');
+    }
+
+    // 모바일 공유창 호출 / PC 링크 복사
+    function sharePage() {
+      const url = window.location.href;
+      if (navigator.share) {
+        navigator.share({
+          title: '뷰나인 애견펜션 | 강화도 바닷가 앞 오션뷰',
+          text: '전 객실 반려견 동반 가능 · 바베큐 설거지 & 뒷정리 FREE!',
+          url: url
+        }).catch(() => {});
+      } else {
+        copyTextSafe(url, '홈페이지 주소가 복사되었습니다.');
+      }
+    }
     function renderRoomCards(filter = 'all') {
       const grid = document.getElementById('room-grid');
       const filtered = filter === 'all' ? ROOMS : ROOMS.filter(r => r.floor === filter);
