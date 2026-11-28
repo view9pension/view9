@@ -4,6 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>뷰나인 애견펜션 | 강화도 바닷가 앞 오션뷰 애견동반 펜션</title>
+  <!-- 카카오톡·SNS 링크 공유 미리보기 (오픈그래프) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://view9pension.github.io/view9/" />
+  <meta property="og:title" content="뷰나인 애견펜션 | 강화도 바닷가 앞 오션뷰" />
+  <meta property="og:description" content="전 객실 반려견 동반 가능 · 바베큐 설거지 & 뒷정리 FREE! 오직 쉼에만 집중하는 가벼운 여행" />
+  <meta property="og:image" content="https://view9pension.github.io/view9/images/main/1.jpg" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -354,6 +360,53 @@
       `;
     }
 
+    // 모바일 손가락 좌우 스와이프(터치 슬라이드) 기능
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let swipeTargetType = null;
+    let swipeId = null;
+    let justSwiped = false;
+
+    document.addEventListener('touchstart', (e) => {
+      const touch = e.changedTouches[0];
+      touchStartX = touch.screenX;
+      touchStartY = touch.screenY;
+      swipeTargetType = null;
+      swipeId = null;
+
+      if (e.target.id && e.target.id.startsWith('img-')) {
+        swipeTargetType = 'card';
+        swipeId = e.target.id.replace('img-', '');
+      } else if (e.target.closest('#photo-modal')) {
+        swipeTargetType = 'modal';
+      }
+    }, { passive: true });
+
+    document.addEventListener('touchend', (e) => {
+      if (!swipeTargetType) return;
+      const touch = e.changedTouches[0];
+      const diffX = touch.screenX - touchStartX;
+      const diffY = touch.screenY - touchStartY;
+
+      if (Math.abs(diffX) > 40 && Math.abs(diffX) > Math.abs(diffY)) {
+        justSwiped = true;
+        setTimeout(() => { justSwiped = false; }, 300);
+        const dir = diffX < 0 ? 1 : -1;
+
+        if (swipeTargetType === 'card' && swipeId) {
+          slideGallery(swipeId, dir);
+        } else if (swipeTargetType === 'modal') {
+          slideModal(dir);
+        }
+      }
+    }, { passive: true });
+
+    document.addEventListener('click', (e) => {
+      if (justSwiped) {
+        e.stopPropagation();
+        e.preventDefault();
+      }
+    }, true);
     function renderRoomCards(filter = 'all') {
       const grid = document.getElementById('room-grid');
       const filtered = filter === 'all' ? ROOMS : ROOMS.filter(r => r.floor === filter);
