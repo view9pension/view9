@@ -266,13 +266,13 @@
   <script>
     // 1. 7개 객실 설정 (images/101 ~ images/205)
     const ROOMS = [
-      { id: '101', floor: '1F', name: '101호 (1층 오션뷰)', desc: '기본 2인기준 / 추가시 4인가족까지 가능 / 2커플 이상은 각방 예약해주세요' },
-      { id: '102', floor: '1F', name: '102호 (1층 오션뷰)', desc: '기본 2인기준 / 추가시 4인가족까지 가능 / 2커플 이상은 각방 예약해주세요' },
-      { id: '103', floor: '1F', name: '103호 (1층 오션뷰)', desc: '기본 2인기준 / 추가시 4인가족까지 가능 / 2커플 이상은 각방 예약해주세요' },
-      { id: '201', floor: '2F', name: '201호 (2층 오션뷰)', desc: '기본 2인기준 / 추가시 4인가족까지 가능 / 2커플 이상은 각방 예약해주세요' },
-      { id: '202', floor: '2F', name: '202호 (2층 오션뷰)', desc: '기본 2인기준 / 추가시 4인가족까지 가능 / 2커플 이상은 각방 예약해주세요' },
-      { id: '204', floor: '2F', name: '204호 (2층 오션뷰)', desc: '기본 2인기준 / 추가시 4인가족까지 가능 / 2커플 이상은 각방 예약해주세요' },
-      { id: '205', floor: '2F', name: '205호 (2층 오션뷰)', desc: '기본 2인기준 / 추가시 4인가족까지 가능 / 2커플 이상은 각방 예약해주세요' }
+      { id: '101', floor: '1F', name: '101호 (1층 오션뷰)', desc: '<span class="inline-flex flex-wrap gap-1.5 mb-2"><span class="bg-sky-50 text-sky-700 text-xs font-bold px-2.5 py-1 rounded-md">기준 2인 / 최대 4인</span><span class="bg-amber-50 text-amber-800 text-xs font-bold px-2.5 py-1 rounded-md">13kg 미만 소형견</span></span><br>' },
+      { id: '102', floor: '1F', name: '102호 (1층 오션뷰)', desc: '<span class="inline-flex flex-wrap gap-1.5 mb-2"><span class="bg-sky-50 text-sky-700 text-xs font-bold px-2.5 py-1 rounded-md">기준 2인 / 최대 4인</span><span class="bg-amber-50 text-amber-800 text-xs font-bold px-2.5 py-1 rounded-md">13kg 미만 소형견</span></span><br>' },
+      { id: '103', floor: '1F', name: '103호 (1층 오션뷰)', desc: '<span class="inline-flex flex-wrap gap-1.5 mb-2"><span class="bg-sky-50 text-sky-700 text-xs font-bold px-2.5 py-1 rounded-md">기준 2인 / 최대 4인</span><span class="bg-amber-50 text-amber-800 text-xs font-bold px-2.5 py-1 rounded-md">13kg 미만 소형견</span></span><br>' },
+      { id: '201', floor: '2F', name: '201호 (2층 오션뷰)', desc: '<span class="inline-flex flex-wrap gap-1.5 mb-2"><span class="bg-sky-50 text-sky-700 text-xs font-bold px-2.5 py-1 rounded-md">기준 2인 / 최대 4인</span><span class="bg-amber-50 text-amber-800 text-xs font-bold px-2.5 py-1 rounded-md">13kg 미만 소형견</span></span><br>' },
+      { id: '202', floor: '2F', name: '202호 (2층 오션뷰)', desc: '<span class="inline-flex flex-wrap gap-1.5 mb-2"><span class="bg-sky-50 text-sky-700 text-xs font-bold px-2.5 py-1 rounded-md">기준 2인 / 최대 4인</span><span class="bg-amber-50 text-amber-800 text-xs font-bold px-2.5 py-1 rounded-md">13kg 미만 소형견</span></span><br>' },
+      { id: '204', floor: '2F', name: '204호 (2층 오션뷰)', desc: '<span class="inline-flex flex-wrap gap-1.5 mb-2"><span class="bg-sky-50 text-sky-700 text-xs font-bold px-2.5 py-1 rounded-md">기준 2인 / 최대 4인</span><span class="bg-amber-50 text-amber-800 text-xs font-bold px-2.5 py-1 rounded-md">13kg 미만 소형견</span></span><br>' },
+      { id: '205', floor: '2F', name: '205호 (2층 오션뷰)', desc: '<span class="inline-flex flex-wrap gap-1.5 mb-2"><span class="bg-sky-50 text-sky-700 text-xs font-bold px-2.5 py-1 rounded-md">기준 2인 / 최대 4인</span><span class="bg-amber-50 text-amber-800 text-xs font-bold px-2.5 py-1 rounded-md">13kg 미만 소형견</span></span><br>' }
     ];
 
     // 2. 조식 & 부대시설 4개 설정 (images/breakfast, pool, bbq, walk)
