@@ -116,4 +116,347 @@
 
       <!-- 층별 필터 버튼 -->
       <div class="inline-flex bg-sky-100/70 p-1.5 rounded-full mt-6 gap-1">
-        <button onclick="filterRooms('all')" id="tab-all" class="room
+        <button onclick="filterRooms('all')" id="tab-all" class="room-tab px-5 py-2 rounded-full text-sm font-bold bg-sky-600 text-white shadow-sm transition">
+          전체 객실 (7)
+        </button>
+        <button onclick="filterRooms('1F')" id="tab-1F" class="room-tab px-5 py-2 rounded-full text-sm font-bold text-slate-600 hover:text-sky-700 transition">
+          1층 (101·102·103)
+        </button>
+        <button onclick="filterRooms('2F')" id="tab-2F" class="room-tab px-5 py-2 rounded-full text-sm font-bold text-slate-600 hover:text-sky-700 transition">
+          2층 (201·202·204·205)
+        </button>
+      </div>
+    </div>
+
+    <!-- 객실 카드 그리드 -->
+    <div id="room-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+  </section>
+
+  <!-- 조식 & 부대시설 섹션 -->
+  <section id="facilities" class="bg-sky-50/70 border-y border-sky-100 py-20">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="text-center mb-12">
+        <span class="text-sky-600 font-bold text-sm tracking-wider">SERVICE &amp; FACILITIES</span>
+        <h2 class="text-3xl font-black text-slate-900 mt-1">조식 서비스 &amp; 부대시설</h2>
+        <p class="text-slate-500 text-sm mt-2">탁 트인 강화도 바다와 함께 즐기는 뷰나인만의 편의 시설입니다.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+        <!-- 카드 1: 조식 서비스 -->
+        <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-sky-100 flex flex-col">
+          <div class="h-52 bg-sky-100 relative flex items-center justify-center overflow-hidden">
+            <img src="images/main/2.jpg" alt="베이글 및 크림치즈 조식"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'"
+                 class="w-full h-full object-cover" />
+            <div class="hidden flex-col items-center justify-center text-sky-700 p-4 text-center">
+              <span class="font-bold text-base">베이글 &amp; 크림치즈 조식</span>
+              <span class="text-xs text-sky-500 mt-1">images/main/2.jpg 업로드 시 표시</span>
+            </div>
+            <span class="absolute top-3 left-3 bg-sky-600 text-white text-xs font-bold px-3 py-1 rounded-full">모닝 서비스</span>
+          </div>
+          <div class="p-6 flex-1">
+            <h3 class="font-bold text-lg text-slate-900 mb-2">베이글 &amp; 크림치즈 조식</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              아침 식사 준비 부담 없이 상쾌한 하루를 시작하실 수 있도록 플레인·어니언 베이글과 크림치즈, 딸기잼, 오렌지 주스를 정성껏 준비해 드립니다.
+            </p>
+          </div>
+        </div>
+
+        <!-- 카드 2: 야외 수영장 & 바베큐장 -->
+        <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-sky-100 flex flex-col">
+          <div class="h-52 bg-sky-100 relative flex items-center justify-center overflow-hidden">
+            <img src="images/main/3.jpg" alt="야외 수영장 및 바베큐장"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'"
+                 class="w-full h-full object-cover" />
+            <div class="hidden flex-col items-center justify-center text-sky-700 p-4 text-center">
+              <span class="font-bold text-base">야외 수영장 &amp; 바베큐장</span>
+              <span class="text-xs text-sky-500 mt-1">images/main/3.jpg 업로드 시 표시</span>
+            </div>
+            <span class="absolute top-3 left-3 bg-sky-600 text-white text-xs font-bold px-3 py-1 rounded-full">부대시설</span>
+          </div>
+          <div class="p-6 flex-1">
+            <h3 class="font-bold text-lg text-slate-900 mb-2">야외 수영장 &amp; 바베큐장</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              시원한 오션뷰와 함께 즐기는 야외 수영장과 바베큐 공간을 갖추고 있습니다. 바베큐 이용 후에는 설거지와 뒷정리 없이 편하게 객실로 들어가시면 됩니다.
+            </p>
+          </div>
+        </div>
+
+        <!-- 카드 3: 바닷가 전용 산책로 -->
+        <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-sky-100 flex flex-col">
+          <div class="h-52 bg-sky-100 relative flex items-center justify-center overflow-hidden">
+            <img src="images/main/4.jpg" alt="바닷가 전용 산책로"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'"
+                 class="w-full h-full object-cover" />
+            <div class="hidden flex-col items-center justify-center text-sky-700 p-4 text-center">
+              <span class="font-bold text-base">바닷가 전용 산책로</span>
+              <span class="text-xs text-sky-500 mt-1">images/main/4.jpg 업로드 시 표시</span>
+            </div>
+            <span class="absolute top-3 left-3 bg-sky-600 text-white text-xs font-bold px-3 py-1 rounded-full">오션 산책</span>
+          </div>
+          <div class="p-6 flex-1">
+            <h3 class="font-bold text-lg text-slate-900 mb-2">바닷가 전용 산책로</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              펜션 바로 앞 바닷가로 이어지는 전용 산책로가 있어, 반려견과 함께 시원한 바닷바람을 맞으며 아침·저녁으로 여유로운 산책을 즐길 수 있습니다.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 애견동반 & 이용안내 (공지사항 통합) -->
+  <section id="guide" class="max-w-4xl mx-auto px-4 py-20">
+    <div class="text-center mb-10">
+      <span class="text-sky-600 font-bold text-sm tracking-wider">INFORMATION &amp; NOTICE</span>
+      <h2 class="text-3xl font-black text-slate-900 mt-1">애견동반 &amp; 이용 안내</h2>
+    </div>
+
+    <div class="space-y-4">
+      <div class="bg-white border border-sky-100 rounded-2xl p-6 shadow-sm">
+        <h3 class="font-bold text-sky-900 text-base mb-2">1. 입실 및 퇴실 시간 안내</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          • <strong>입실 시간:</strong> 오후 15:00 이후 / <strong>퇴실 시간:</strong> 오전 11:00 이전<br />
+          • 다음 손님의 쾌적한 객실 이용과 철저한 위생 소독을 위해 퇴실 시간을 준수해 주시기 바랍니다.
+        </p>
+      </div>
+
+      <div class="bg-white border border-sky-100 rounded-2xl p-6 shadow-sm">
+        <h3 class="font-bold text-sky-900 text-base mb-2">2. 반려견 동반 및 기본 에티켓 안내</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          • 모든 객실 반려견 동반이 가능합니다. (동반 마릿수 및 추가 요금은 실시간 예약창 기준 확인)<br />
+          • 모두의 쾌적한 휴식을 위해 실내·외 <strong>반려견 대소변 처리</strong>만 기본 에티켓으로 부탁드립니다.
+        </p>
+      </div>
+
+      <div class="bg-white border border-sky-100 rounded-2xl p-6 shadow-sm">
+        <h3 class="font-bold text-sky-900 text-base mb-2">3. 바베큐 이용 및 설거지·뒷정리 FREE 안내</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          • 바베큐 숯·그릴 신청은 입실 시 또는 사전 문의를 통해 접수해 주세요.<br />
+          • 식사 종료 후에는 그릇 설거지나 테이블 뒷정리를 하지 마시고, <strong>드신 그대로 두신 채 몸만 객실로 들어가시면 뷰나인이 모두 정리</strong>해 드립니다.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 예약 & 오시는 길 -->
+  <section id="booking" class="ocean-gradient text-white py-16">
+    <div id="location" class="max-w-4xl mx-auto px-4 text-center">
+      <h2 class="text-2xl sm:text-3xl font-black mb-3">강화도 바닷가 앞, 뷰나인 애견펜션</h2>
+      <p class="text-sky-100 text-sm sm:text-base mb-8">
+        원하시는 날짜와 객실 실시간 잔여 현황은 네이버 예약에서 바로 확인하실 수 있습니다.
+      </p>
+      <div class="flex flex-col sm:flex-row justify-center gap-4">
+        <!-- 아래 href="#" 부분의 # 대신 실제 네이버 예약 주소를 넣으시면 바로 연결됩니다 -->
+        <a href="https://map.naver.com" target="_blank" rel="noopener"
+           class="bg-white text-sky-900 font-black px-8 py-4 rounded-full shadow-lg hover:bg-sky-50 transition text-base">
+          네이버 실시간 예약 바로가기 →
+        </a>
+        <a href="https://map.naver.com" target="_blank" rel="noopener"
+           class="bg-sky-950/40 border border-white/30 text-white font-bold px-8 py-4 rounded-full hover:bg-sky-950/60 transition text-base">
+          네이버 지도로 위치 보기
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 푸터 -->
+  <footer class="bg-slate-900 text-slate-400 text-xs py-10">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row justify-between items-center gap-4">
+      <div>
+        <p class="text-white font-bold text-sm mb-1">뷰나인 애견펜션 (VIEW NINE)</p>
+        <p>인천광역시 강화군 바닷가 앞 애견동반 펜션 · 전 객실 바베큐 설거지 &amp; 뒷정리 FREE</p>
+      </div>
+      <p>© VIEW NINE PENSION. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- 모바일 하단 고정 예약 버튼 -->
+  <div class="fixed bottom-0 inset-x-0 z-40 md:hidden bg-white/95 backdrop-blur border-t border-sky-100 p-3">
+    <a href="#booking" class="block w-full ocean-gradient text-white text-center font-bold py-3 rounded-xl shadow">
+      실시간 객실 확인 및 예약하기
+    </a>
+  </div>
+
+  <!-- 사진 크게보기 모달 -->
+  <div id="photo-modal" onclick="closeModal()" class="fixed inset-0 z-50 bg-black/80 hidden items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="relative max-w-4xl w-full bg-white rounded-2xl overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between px-5 py-3 border-b border-slate-100">
+        <span id="modal-title" class="font-bold text-slate-900">객실 상세 사진</span>
+        <button onclick="closeModal()" class="text-slate-400 hover:text-slate-700 font-bold text-xl px-2">×</button>
+      </div>
+      <div class="bg-slate-900 flex items-center justify-center max-h-[75vh] overflow-hidden">
+        <img id="modal-img" src="" alt="객실 확대 사진" class="max-h-[75vh] w-auto object-contain" />
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 7개 객실 기본 정보 (필요시 설명 문구만 수정하세요)
+    const ROOMS = [
+      { id: '101', floor: '1F', name: '101호 (1층 오션뷰)', desc: '1층 테라스에서 바닷가와 마당으로 이동이 편리한 객실입니다.' },
+      { id: '102', floor: '1F', name: '102호 (1층 오션뷰)', desc: '반려견과 함께 편안하게 머물 수 있는 아늑한 1층 객실입니다.' },
+      { id: '103', floor: '1F', name: '103호 (1층 오션뷰)', desc: '탁 트인 바다 전망과 편리한 동선을 갖춘 1층 객실입니다.' },
+      { id: '201', floor: '2F', name: '201호 (2층 오션뷰)', desc: '2층 높이에서 시원한 강화도 바다를 한눈에 담는 객실입니다.' },
+      { id: '202', floor: '2F', name: '202호 (2층 오션뷰)', desc: '채광이 뛰어나고 오션뷰가 돋보이는 2층 추천 객실입니다.' },
+      { id: '204', floor: '2F', name: '204호 (2층 오션뷰)', desc: '조용하고 프라이빗하게 휴식하기 좋은 2층 오션뷰 객실입니다.' },
+      { id: '205', floor: '2F', name: '205호 (2층 오션뷰)', desc: '탁 트인 시야로 노을과 바다를 감상하기 좋은 2층 객실입니다.' }
+    ];
+
+    const roomPhotos = {};
+    const roomIndex = {};
+
+    // 폴더 안의 1.jpg, 2.jpg, 3.jpg... (대소문자/확장자 자동 인식) 탐색
+    function checkImageExists(url) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => resolve(url);
+        img.onerror = () => resolve(null);
+        img.src = url;
+      });
+    }
+
+    async function loadRoomImages(roomId) {
+      const found = [];
+      const exts = ['jpg', 'JPG', 'jpeg', 'png', 'webp'];
+      for (let i = 1; i <= 10; i++) {
+        let matchedUrl = null;
+        for (const ext of exts) {
+          const candidate = `images/${roomId}/${i}.${ext}`;
+          const res = await checkImageExists(candidate);
+          if (res) {
+            matchedUrl = res;
+            break;
+          }
+        }
+        if (matchedUrl) {
+          found.push(matchedUrl);
+        } else {
+          break;
+        }
+      }
+      roomPhotos[roomId] = found;
+      roomIndex[roomId] = 0;
+      updateRoomCard(roomId);
+    }
+
+    function renderRoomCards(filter = 'all') {
+      const grid = document.getElementById('room-grid');
+      const filtered = filter === 'all' ? ROOMS : ROOMS.filter(r => r.floor === filter);
+
+      grid.innerHTML = filtered.map(room => `
+        <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-sky-100 flex flex-col hover:shadow-md transition">
+          <div class="relative h-60 bg-sky-50 flex items-center justify-center overflow-hidden group">
+            <img id="img-${room.id}" src="" alt="${room.name}"
+                 onclick="openModal('${room.id}', '${room.name}')"
+                 class="hidden w-full h-full object-cover cursor-pointer transition duration-300 group-hover:scale-105" />
+            <div id="placeholder-${room.id}" class="flex flex-col items-center justify-center text-sky-700 p-6 text-center">
+              <span class="font-bold text-base">${room.name}</span>
+              <span class="text-xs text-sky-500 mt-1">images/${room.id}/1.jpg 업로드 시 자동 표시</span>
+            </div>
+
+            <!-- 좌우 슬라이드 버튼 -->
+            <button id="prev-${room.id}" onclick="slideRoom('${room.id}', -1)"
+                    class="hidden absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/85 hover:bg-white text-slate-800 font-bold shadow items-center justify-center">
+              ‹
+            </button>
+            <button id="next-${room.id}" onclick="slideRoom('${room.id}', 1)"
+                    class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/85 hover:bg-white text-slate-800 font-bold shadow items-center justify-center">
+              ›
+            </button>
+
+            <span class="absolute top-3 left-3 bg-sky-900/75 backdrop-blur-sm text-white text-xs font-bold px-3 py-1 rounded-full">
+              ${room.floor} · 애견동반
+            </span>
+            <span id="counter-${room.id}" class="hidden absolute bottom-3 right-3 bg-black/60 text-white text-xs px-2.5 py-0.5 rounded-full">
+              1 / 1
+            </span>
+          </div>
+
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="font-bold text-xl text-slate-900 mb-2">${room.name}</h3>
+              <p class="text-sm text-slate-600 leading-relaxed mb-4">${room.desc}</p>
+            </div>
+            <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+              <span class="text-xs font-semibold text-sky-600">바베큐 설거지 FREE 포함</span>
+              <a href="#booking" class="text-xs font-bold text-slate-800 hover:text-sky-600">예약 확인 →</a>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      filtered.forEach(room => {
+        if (roomPhotos[room.id]) {
+          updateRoomCard(room.id);
+        } else {
+          loadRoomImages(room.id);
+        }
+      });
+    }
+
+    function updateRoomCard(roomId) {
+      const photos = roomPhotos[roomId] || [];
+      const imgEl = document.getElementById(`img-${roomId}`);
+      const phEl = document.getElementById(`placeholder-${roomId}`);
+      const prevEl = document.getElementById(`prev-${roomId}`);
+      const nextEl = document.getElementById(`next-${roomId}`);
+      const cntEl = document.getElementById(`counter-${roomId}`);
+
+      if (!imgEl) return;
+
+      if (photos.length > 0) {
+        const idx = roomIndex[roomId] || 0;
+        imgEl.src = photos[idx];
+        imgEl.classList.remove('hidden');
+        phEl.classList.add('hidden');
+        cntEl.textContent = `${idx + 1} / ${photos.length}`;
+        cntEl.classList.remove('hidden');
+
+        if (photos.length > 1) {
+          prevEl.classList.remove('hidden');
+          prevEl.classList.add('flex');
+          nextEl.classList.remove('hidden');
+          nextEl.classList.add('flex');
+        }
+      }
+    }
+
+    function slideRoom(roomId, dir) {
+      const photos = roomPhotos[roomId] || [];
+      if (photos.length <= 1) return;
+      roomIndex[roomId] = (roomIndex[roomId] + dir + photos.length) % photos.length;
+      updateRoomCard(roomId);
+    }
+
+    function filterRooms(floor) {
+      document.querySelectorAll('.room-tab').forEach(btn => {
+        btn.classList.remove('bg-sky-600', 'text-white', 'shadow-sm');
+        btn.classList.add('text-slate-600');
+      });
+      const active = document.getElementById(`tab-${floor}`);
+      active.classList.add('bg-sky-600', 'text-white', 'shadow-sm');
+      active.classList.remove('text-slate-600');
+      renderRoomCards(floor);
+    }
+
+    function openModal(roomId, title) {
+      const photos = roomPhotos[roomId] || [];
+      if (photos.length === 0) return;
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-img').src = photos[roomIndex[roomId] || 0];
+      const modal = document.getElementById('photo-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('photo-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    renderRoomCards('all');
+  </script>
+</body>
+</html>
