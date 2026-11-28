@@ -43,7 +43,7 @@
     </div>
   </header>
 
-  <!-- 메인 히어로 섹션 -->
+  <!-- 메인 히어로 섹션 (images/main/1.jpg 사용) -->
   <section class="relative min-h-[520px] flex items-center justify-center text-center text-white overflow-hidden bg-sky-900">
     <img id="hero-bg" src="images/main/1.jpg" alt="뷰나인 애견펜션 바닷가 전경"
          onerror="this.style.display='none'"
@@ -132,76 +132,17 @@
     <div id="room-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
   </section>
 
-  <!-- 조식 & 부대시설 섹션 -->
+  <!-- 조식 & 부대시설 슬라이드 섹션 (조식, 수영장, 바베큐장, 산책로 4개) -->
   <section id="facilities" class="bg-sky-50/70 border-y border-sky-100 py-20">
     <div class="max-w-6xl mx-auto px-4">
       <div class="text-center mb-12">
         <span class="text-sky-600 font-bold text-sm tracking-wider">SERVICE &amp; FACILITIES</span>
         <h2 class="text-3xl font-black text-slate-900 mt-1">조식 서비스 &amp; 부대시설</h2>
-        <p class="text-slate-500 text-sm mt-2">탁 트인 강화도 바다와 함께 즐기는 뷰나인만의 편의 시설입니다.</p>
+        <p class="text-slate-500 text-sm mt-2">좌우 화살표를 눌러 조식, 수영장, 바베큐장, 바닷가 산책로 사진을 확인해 보세요.</p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
-        <!-- 카드 1: 조식 서비스 -->
-        <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-sky-100 flex flex-col">
-          <div class="h-52 bg-sky-100 relative flex items-center justify-center overflow-hidden">
-            <img src="images/main/2.jpg" alt="베이글 및 크림치즈 조식"
-                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'"
-                 class="w-full h-full object-cover" />
-            <div class="hidden flex-col items-center justify-center text-sky-700 p-4 text-center">
-              <span class="font-bold text-base">베이글 &amp; 크림치즈 조식</span>
-              <span class="text-xs text-sky-500 mt-1">images/main/2.jpg 업로드 시 표시</span>
-            </div>
-            <span class="absolute top-3 left-3 bg-sky-600 text-white text-xs font-bold px-3 py-1 rounded-full">모닝 서비스</span>
-          </div>
-          <div class="p-6 flex-1">
-            <h3 class="font-bold text-lg text-slate-900 mb-2">베이글 &amp; 크림치즈 조식</h3>
-            <p class="text-sm text-slate-600 leading-relaxed">
-              아침 식사 준비 부담 없이 상쾌한 하루를 시작하실 수 있도록 플레인·어니언 베이글과 크림치즈, 딸기잼, 오렌지 주스를 정성껏 준비해 드립니다.
-            </p>
-          </div>
-        </div>
-
-        <!-- 카드 2: 야외 수영장 & 바베큐장 -->
-        <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-sky-100 flex flex-col">
-          <div class="h-52 bg-sky-100 relative flex items-center justify-center overflow-hidden">
-            <img src="images/main/3.jpg" alt="야외 수영장 및 바베큐장"
-                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'"
-                 class="w-full h-full object-cover" />
-            <div class="hidden flex-col items-center justify-center text-sky-700 p-4 text-center">
-              <span class="font-bold text-base">야외 수영장 &amp; 바베큐장</span>
-              <span class="text-xs text-sky-500 mt-1">images/main/3.jpg 업로드 시 표시</span>
-            </div>
-            <span class="absolute top-3 left-3 bg-sky-600 text-white text-xs font-bold px-3 py-1 rounded-full">부대시설</span>
-          </div>
-          <div class="p-6 flex-1">
-            <h3 class="font-bold text-lg text-slate-900 mb-2">야외 수영장 &amp; 바베큐장</h3>
-            <p class="text-sm text-slate-600 leading-relaxed">
-              시원한 오션뷰와 함께 즐기는 야외 수영장과 바베큐 공간을 갖추고 있습니다. 바베큐 이용 후에는 설거지와 뒷정리 없이 편하게 객실로 들어가시면 됩니다.
-            </p>
-          </div>
-        </div>
-
-        <!-- 카드 3: 바닷가 전용 산책로 -->
-        <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-sky-100 flex flex-col">
-          <div class="h-52 bg-sky-100 relative flex items-center justify-center overflow-hidden">
-            <img src="images/main/4.jpg" alt="바닷가 전용 산책로"
-                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'"
-                 class="w-full h-full object-cover" />
-            <div class="hidden flex-col items-center justify-center text-sky-700 p-4 text-center">
-              <span class="font-bold text-base">바닷가 전용 산책로</span>
-              <span class="text-xs text-sky-500 mt-1">images/main/4.jpg 업로드 시 표시</span>
-            </div>
-            <span class="absolute top-3 left-3 bg-sky-600 text-white text-xs font-bold px-3 py-1 rounded-full">오션 산책</span>
-          </div>
-          <div class="p-6 flex-1">
-            <h3 class="font-bold text-lg text-slate-900 mb-2">바닷가 전용 산책로</h3>
-            <p class="text-sm text-slate-600 leading-relaxed">
-              펜션 바로 앞 바닷가로 이어지는 전용 산책로가 있어, 반려견과 함께 시원한 바닷바람을 맞으며 아침·저녁으로 여유로운 산책을 즐길 수 있습니다.
-            </p>
-          </div>
-        </div>
-      </div>
+      <!-- 부대시설 슬라이드 카드 그리드 -->
+      <div id="facility-grid" class="grid grid-cols-1 md:grid-cols-2 gap-7"></div>
     </div>
   </section>
 
@@ -247,7 +188,6 @@
         원하시는 날짜와 객실 실시간 잔여 현황은 네이버 예약에서 바로 확인하실 수 있습니다.
       </p>
       <div class="flex flex-col sm:flex-row justify-center gap-4">
-        <!-- 아래 href="#" 부분의 # 대신 실제 네이버 예약 주소를 넣으시면 바로 연결됩니다 -->
         <a href="https://map.naver.com" target="_blank" rel="noopener"
            class="bg-white text-sky-900 font-black px-8 py-4 rounded-full shadow-lg hover:bg-sky-50 transition text-base">
           네이버 실시간 예약 바로가기 →
@@ -278,21 +218,32 @@
     </a>
   </div>
 
-  <!-- 사진 크게보기 모달 -->
+  <!-- 사진 크게보기 모달 (모달 안에서도 좌우 넘김 가능) -->
   <div id="photo-modal" onclick="closeModal()" class="fixed inset-0 z-50 bg-black/80 hidden items-center justify-center p-4">
     <div onclick="event.stopPropagation()" class="relative max-w-4xl w-full bg-white rounded-2xl overflow-hidden shadow-2xl">
       <div class="flex items-center justify-between px-5 py-3 border-b border-slate-100">
-        <span id="modal-title" class="font-bold text-slate-900">객실 상세 사진</span>
+        <div class="flex items-center gap-2">
+          <span id="modal-title" class="font-bold text-slate-900">상세 사진</span>
+          <span id="modal-counter" class="text-xs font-semibold text-sky-600 bg-sky-50 px-2.5 py-0.5 rounded-full">1 / 1</span>
+        </div>
         <button onclick="closeModal()" class="text-slate-400 hover:text-slate-700 font-bold text-xl px-2">×</button>
       </div>
-      <div class="bg-slate-900 flex items-center justify-center max-h-[75vh] overflow-hidden">
-        <img id="modal-img" src="" alt="객실 확대 사진" class="max-h-[75vh] w-auto object-contain" />
+      <div class="relative bg-slate-900 flex items-center justify-center max-h-[75vh] overflow-hidden">
+        <img id="modal-img" src="" alt="확대 사진" class="max-h-[75vh] w-auto object-contain" />
+        <button id="modal-prev" onclick="slideModal(-1)"
+                class="hidden absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-slate-900 font-bold text-lg shadow-lg items-center justify-center">
+          ‹
+        </button>
+        <button id="modal-next" onclick="slideModal(1)"
+                class="hidden absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-slate-900 font-bold text-lg shadow-lg items-center justify-center">
+          ›
+        </button>
       </div>
     </div>
   </div>
 
   <script>
-    // 7개 객실 기본 정보 (필요시 설명 문구만 수정하세요)
+    // 1. 7개 객실 설정 (images/101 ~ images/205)
     const ROOMS = [
       { id: '101', floor: '1F', name: '101호 (1층 오션뷰)', desc: '1층 테라스에서 바닷가와 마당으로 이동이 편리한 객실입니다.' },
       { id: '102', floor: '1F', name: '102호 (1층 오션뷰)', desc: '반려견과 함께 편안하게 머물 수 있는 아늑한 1층 객실입니다.' },
@@ -303,10 +254,42 @@
       { id: '205', floor: '2F', name: '205호 (2층 오션뷰)', desc: '탁 트인 시야로 노을과 바다를 감상하기 좋은 2층 객실입니다.' }
     ];
 
-    const roomPhotos = {};
-    const roomIndex = {};
+    // 2. 조식 & 부대시설 4개 설정 (images/breakfast, pool, bbq, walk)
+    const FACILITIES = [
+      {
+        id: 'breakfast',
+        badge: '모닝 서비스',
+        name: '베이글 & 크림치즈 조식',
+        desc: '아침 식사 준비 부담 없이 상쾌한 하루를 시작하실 수 있도록 플레인·어니언 베이글과 크림치즈, 딸기잼, 오렌지 주스를 정성껏 준비해 드립니다.'
+      },
+      {
+        id: 'pool',
+        badge: '오션뷰 풀',
+        name: '야외 수영장',
+        desc: '탁 트인 강화도 바다를 바라보며 시원하게 물놀이를 즐길 수 있는 야외 수영장입니다.'
+      },
+      {
+        id: 'bbq',
+        badge: '설거지 FREE',
+        name: '바베큐장',
+        desc: '바닷바람을 느끼며 즐기는 바베큐 공간입니다. 식사 후 기름진 그릇 설거지와 테이블 뒷정리 없이 몸만 편히 객실로 들어가세요.'
+      },
+      {
+        id: 'walk',
+        badge: '오션 산책',
+        name: '바닷가 전용 산책로',
+        desc: '펜션 바로 앞 바닷가로 이어지는 전용 산책로가 있어, 반려견과 함께 시원한 바닷바람을 맞으며 아침·저녁으로 여유로운 산책을 즐길 수 있습니다.'
+      }
+    ];
 
-    // 폴더 안의 1.jpg, 2.jpg, 3.jpg... (대소문자/확장자 자동 인식) 탐색
+    const galleryPhotos = {};
+    const galleryIndex = {};
+    const galleryTitles = {};
+    let currentModalId = null;
+
+    ROOMS.forEach(r => { galleryTitles[r.id] = r.name; });
+    FACILITIES.forEach(f => { galleryTitles[f.id] = f.name; });
+
     function checkImageExists(url) {
       return new Promise((resolve) => {
         const img = new Image();
@@ -316,13 +299,13 @@
       });
     }
 
-    async function loadRoomImages(roomId) {
+    async function loadGalleryImages(folderId) {
       const found = [];
-      const exts = ['jpg', 'JPG', 'jpeg', 'png', 'webp'];
+      const exts = ['jpg', 'JPG', 'jpeg', 'JPEG', 'png', 'PNG', 'webp'];
       for (let i = 1; i <= 10; i++) {
         let matchedUrl = null;
         for (const ext of exts) {
-          const candidate = `images/${roomId}/${i}.${ext}`;
+          const candidate = `images/${folderId}/${i}.${ext}`;
           const res = await checkImageExists(candidate);
           if (res) {
             matchedUrl = res;
@@ -335,9 +318,39 @@
           break;
         }
       }
-      roomPhotos[roomId] = found;
-      roomIndex[roomId] = 0;
-      updateRoomCard(roomId);
+      galleryPhotos[folderId] = found;
+      galleryIndex[folderId] = 0;
+      updateGalleryCard(folderId);
+    }
+
+    function createSliderMediaHTML(id, title, badgeText, heightClass) {
+      return `
+        <div class="relative ${heightClass} bg-sky-50 flex items-center justify-center overflow-hidden group">
+          <img id="img-${id}" src="" alt="${title}"
+               onclick="openModal('${id}')"
+               class="hidden w-full h-full object-cover cursor-pointer transition duration-300 group-hover:scale-105" />
+          <div id="placeholder-${id}" class="flex flex-col items-center justify-center text-sky-700 p-6 text-center">
+            <span class="font-bold text-base">${title}</span>
+            <span class="text-xs text-sky-500 mt-1">images/${id}/1.jpg 업로드 시 자동 표시</span>
+          </div>
+
+          <button id="prev-${id}" onclick="slideGallery('${id}', -1)"
+                  class="hidden absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/85 hover:bg-white text-slate-800 font-bold shadow items-center justify-center">
+            ‹
+          </button>
+          <button id="next-${id}" onclick="slideGallery('${id}', 1)"
+                  class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/85 hover:bg-white text-slate-800 font-bold shadow items-center justify-center">
+            ›
+          </button>
+
+          <span class="absolute top-3 left-3 bg-sky-900/75 backdrop-blur-sm text-white text-xs font-bold px-3 py-1 rounded-full">
+            ${badgeText}
+          </span>
+          <span id="counter-${id}" class="hidden absolute bottom-3 right-3 bg-black/60 text-white text-xs px-2.5 py-0.5 rounded-full">
+            1 / 1
+          </span>
+        </div>
+      `;
     }
 
     function renderRoomCards(filter = 'all') {
@@ -346,33 +359,7 @@
 
       grid.innerHTML = filtered.map(room => `
         <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-sky-100 flex flex-col hover:shadow-md transition">
-          <div class="relative h-60 bg-sky-50 flex items-center justify-center overflow-hidden group">
-            <img id="img-${room.id}" src="" alt="${room.name}"
-                 onclick="openModal('${room.id}', '${room.name}')"
-                 class="hidden w-full h-full object-cover cursor-pointer transition duration-300 group-hover:scale-105" />
-            <div id="placeholder-${room.id}" class="flex flex-col items-center justify-center text-sky-700 p-6 text-center">
-              <span class="font-bold text-base">${room.name}</span>
-              <span class="text-xs text-sky-500 mt-1">images/${room.id}/1.jpg 업로드 시 자동 표시</span>
-            </div>
-
-            <!-- 좌우 슬라이드 버튼 -->
-            <button id="prev-${room.id}" onclick="slideRoom('${room.id}', -1)"
-                    class="hidden absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/85 hover:bg-white text-slate-800 font-bold shadow items-center justify-center">
-              ‹
-            </button>
-            <button id="next-${room.id}" onclick="slideRoom('${room.id}', 1)"
-                    class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/85 hover:bg-white text-slate-800 font-bold shadow items-center justify-center">
-              ›
-            </button>
-
-            <span class="absolute top-3 left-3 bg-sky-900/75 backdrop-blur-sm text-white text-xs font-bold px-3 py-1 rounded-full">
-              ${room.floor} · 애견동반
-            </span>
-            <span id="counter-${room.id}" class="hidden absolute bottom-3 right-3 bg-black/60 text-white text-xs px-2.5 py-0.5 rounded-full">
-              1 / 1
-            </span>
-          </div>
-
+          ${createSliderMediaHTML(room.id, room.name, `${room.floor} · 애견동반`, 'h-60')}
           <div class="p-6 flex-1 flex flex-col justify-between">
             <div>
               <h3 class="font-bold text-xl text-slate-900 mb-2">${room.name}</h3>
@@ -387,26 +374,47 @@
       `).join('');
 
       filtered.forEach(room => {
-        if (roomPhotos[room.id]) {
-          updateRoomCard(room.id);
+        if (galleryPhotos[room.id]) {
+          updateGalleryCard(room.id);
         } else {
-          loadRoomImages(room.id);
+          loadGalleryImages(room.id);
         }
       });
     }
 
-    function updateRoomCard(roomId) {
-      const photos = roomPhotos[roomId] || [];
-      const imgEl = document.getElementById(`img-${roomId}`);
-      const phEl = document.getElementById(`placeholder-${roomId}`);
-      const prevEl = document.getElementById(`prev-${roomId}`);
-      const nextEl = document.getElementById(`next-${roomId}`);
-      const cntEl = document.getElementById(`counter-${roomId}`);
+    function renderFacilityCards() {
+      const grid = document.getElementById('facility-grid');
+      grid.innerHTML = FACILITIES.map(item => `
+        <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-sky-100 flex flex-col hover:shadow-md transition">
+          ${createSliderMediaHTML(item.id, item.name, item.badge, 'h-64')}
+          <div class="p-6 flex-1">
+            <h3 class="font-bold text-xl text-slate-900 mb-2">${item.name}</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">${item.desc}</p>
+          </div>
+        </div>
+      `).join('');
+
+      FACILITIES.forEach(item => {
+        if (galleryPhotos[item.id]) {
+          updateGalleryCard(item.id);
+        } else {
+          loadGalleryImages(item.id);
+        }
+      });
+    }
+
+    function updateGalleryCard(id) {
+      const photos = galleryPhotos[id] || [];
+      const imgEl = document.getElementById(`img-${id}`);
+      const phEl = document.getElementById(`placeholder-${id}`);
+      const prevEl = document.getElementById(`prev-${id}`);
+      const nextEl = document.getElementById(`next-${id}`);
+      const cntEl = document.getElementById(`counter-${id}`);
 
       if (!imgEl) return;
 
       if (photos.length > 0) {
-        const idx = roomIndex[roomId] || 0;
+        const idx = galleryIndex[id] || 0;
         imgEl.src = photos[idx];
         imgEl.classList.remove('hidden');
         phEl.classList.add('hidden');
@@ -422,11 +430,11 @@
       }
     }
 
-    function slideRoom(roomId, dir) {
-      const photos = roomPhotos[roomId] || [];
+    function slideGallery(id, dir) {
+      const photos = galleryPhotos[id] || [];
       if (photos.length <= 1) return;
-      roomIndex[roomId] = (roomIndex[roomId] + dir + photos.length) % photos.length;
-      updateRoomCard(roomId);
+      galleryIndex[id] = (galleryIndex[id] + dir + photos.length) % photos.length;
+      updateGalleryCard(id);
     }
 
     function filterRooms(floor) {
@@ -440,23 +448,54 @@
       renderRoomCards(floor);
     }
 
-    function openModal(roomId, title) {
-      const photos = roomPhotos[roomId] || [];
+    function openModal(id) {
+      const photos = galleryPhotos[id] || [];
       if (photos.length === 0) return;
-      document.getElementById('modal-title').textContent = title;
-      document.getElementById('modal-img').src = photos[roomIndex[roomId] || 0];
+      currentModalId = id;
+      updateModalView();
       const modal = document.getElementById('photo-modal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
     }
 
+    function updateModalView() {
+      if (!currentModalId) return;
+      const photos = galleryPhotos[currentModalId] || [];
+      const idx = galleryIndex[currentModalId] || 0;
+      document.getElementById('modal-title').textContent = galleryTitles[currentModalId] || '상세 사진';
+      document.getElementById('modal-img').src = photos[idx];
+      document.getElementById('modal-counter').textContent = `${idx + 1} / ${photos.length}`;
+
+      const prevBtn = document.getElementById('modal-prev');
+      const nextBtn = document.getElementById('modal-next');
+      if (photos.length > 1) {
+        prevBtn.classList.remove('hidden');
+        prevBtn.classList.add('flex');
+        nextBtn.classList.remove('hidden');
+        nextBtn.classList.add('flex');
+      } else {
+        prevBtn.classList.add('hidden');
+        prevBtn.classList.remove('flex');
+        nextBtn.classList.add('hidden');
+        nextBtn.classList.remove('flex');
+      }
+    }
+
+    function slideModal(dir) {
+      if (!currentModalId) return;
+      slideGallery(currentModalId, dir);
+      updateModalView();
+    }
+
     function closeModal() {
+      currentModalId = null;
       const modal = document.getElementById('photo-modal');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
     }
 
     renderRoomCards('all');
+    renderFacilityCards();
   </script>
 </body>
 </html>
