@@ -168,11 +168,15 @@
     </div>
 
     <div id="review-card-box" class="bg-white border border-slate-200/80 rounded-3xl p-6 sm:p-10 shadow-sm">
-      <div class="min-h-[140px] flex flex-col justify-between">
+      <div class="min-h-[160px] flex flex-col justify-between">
         <div>
-          <div class="flex items-center justify-between mb-4">
-            <span id="rev-tag" class="bg-sky-50 text-sky-700 text-xs font-bold px-3 py-1 rounded-full">바베큐 설거지 FREE</span>
-            <span class="text-amber-400 text-sm font-bold tracking-tight">★★★★★</span>
+          <div class="flex items-start justify-between gap-2 mb-4">
+            <div id="rev-tags" class="flex flex-wrap gap-1.5">
+              <span class="bg-sky-50 text-sky-700 text-xs font-bold px-3 py-1 rounded-full">친절해요</span>
+              <span class="bg-sky-50 text-sky-700 text-xs font-bold px-3 py-1 rounded-full">깨끗해요</span>
+              <span class="bg-sky-50 text-sky-700 text-xs font-bold px-3 py-1 rounded-full">뷰가좋아요</span>
+            </div>
+            <span class="text-amber-400 text-sm font-bold tracking-tight shrink-0">★★★★★</span>
           </div>
           <p id="rev-text" class="text-slate-700 text-sm sm:text-base leading-relaxed font-medium">리뷰보고 갔는데 리뷰에 편의점이 없어서 불편하다 해서 물부터 충분히 챙겨갔는데 괜한 걱정이었어요. 부지런하시구 착하신 사장님!!! 편의점 안갈수있게 미리 다 준비해놓으셨더라구요 로비에!!! 물이며 음료며.. 등등ㅠㅠ 너무너무 친절하시구 너무 부지런하시구 시설도 깨끗하구 저는 펜션에서 피죤냄새가 풀풀나는건 처음이었어요!! 가격도 비싼것두 아니고 정말 하루 행복하고 마음편하게ㅜ잘놀다왔습니다!!꼭 리뷰써드리고 싶어서 써드려요! 다음에 또 강아지랑 놀러갈게요 사장님 건강하시구 행복하세요💚뷰도좋구 다좋아요!!굿굿</p>
         </div>
@@ -426,13 +430,28 @@
       }
     ];
 
-    // 3. 투숙객 후기 설정 (아래 '리뷰입니다 1~4' 글자만 실제 후기로 바꿔주세요)
+    // 3. 투숙객 후기 설정 (각각 3개 태그 + 실제 후기 반영)
     const REVIEWS = [
-      { tag: '친절해요, 깨끗해요, 뷰가좋아요', text: '리뷰보고 갔는데 리뷰에 편의점이 없어서 불편하다 해서 물부터 충분히 챙겨갔는데 괜한 걱정이었어요. 부지런하시구 착하신 사장님!!! 편의점 안갈수있게 미리 다 준비해놓으셨더라구요 로비에!!! 물이며 음료며.. 등등ㅠㅠ 너무너무 친절하시구 너무 부지런하시구 시설도 깨끗하구 저는 펜션에서 피죤냄새가 풀풀나는건 처음이었어요!! 가격도 비싼것두 아니고 정말 하루 행복하고 마음편하게ㅜ잘놀다왔습니다!!꼭 리뷰써드리고 싶어서 써드려요! 다음에 또 강아지랑 놀러갈게요 사장님 건강하시구 행복하세요💚뷰도좋구 다좋아요!!굿굿
-', author: '네이버 방문자 리뷰' },
-      { tag: '뷰가좋아요', text: '리뷰입니다 2', author: '네이버 방문자 리뷰' },
-      { tag: '객실 청결 & 친절', text: '리뷰입니다 3', author: '네이버 방문자 리뷰' },
-      { tag: '조식 서비스', text: '리뷰입니다 4', author: '네이버 방문자 리뷰' }
+      {
+        tag: '친절해요, 깨끗해요, 뷰가좋아요',
+        text: '리뷰보고 갔는데 리뷰에 편의점이 없어서 불편하다 해서 물부터 충분히 챙겨갔는데 괜한 걱정이었어요. 부지런하시구 착하신 사장님!!! 편의점 안갈수있게 미리 다 준비해놓으셨더라구요 로비에!!! 물이며 음료며.. 등등ㅠㅠ 너무너무 친절하시구 너무 부지런하시구 시설도 깨끗하구 저는 펜션에서 피죤냄새가 풀풀나는건 처음이었어요!! 가격도 비싼것두 아니고 정말 하루 행복하고 마음편하게ㅜ잘놀다왔습니다!!꼭 리뷰써드리고 싶어서 써드려요! 다음에 또 강아지랑 놀러갈게요 사장님 건강하시구 행복하세요💚뷰도좋구 다좋아요!!굿굿',
+        author: '네이버 방문자 리뷰'
+      },
+      {
+        tag: '친절해요, 뷰가좋아요, 물놀이하기 좋아요',
+        text: '갑작스럽게 애견펜션 알아보던중 뷰나인펜션을 다녀오게 되었습니다~ 객실도 생각보다 크고 관리가 넘 잘되어있었어요~ 해지는 풍경이 정말 넘 이뿌더라구요&lt; 수영장도 반려견과 반려인전용 수영장이 따로 구분되있고 아침엔 조식도 나오는데 맛있게 잘먹고나왔네요 노견을 위한 유모차도 구비되있고 사장님 역시 친절하십니다~ 1박만 한게 정말 넘 아쉬웠어요ㅠㅠ 내년되기전에 다시 방문할 예정이에요~ㅎ',
+        author: '네이버 방문자 리뷰'
+      },
+      {
+        tag: '뷰가좋아요, 반려동물과 가기 좋아요, 침구가 좋아요',
+        text: '해마다 이용하는 펜션이에요~ 수영장 깨끗하고 저희가족은 바로앞 바닷가에서 낚시를 주로 한답니다. 애견들 뛰어놀기좋게 잔디깔려있고요. 뷰도 좋고 바베큐하며 보는 노을도 찐입니다! 바베큐할때 뭐 두고왔다고 실망하지마세요. 웬만한거는 펜션에 다 준비되어있어요! 또 한가지 시그니처 아침에 조식주는 펜션 꼭 한번 이용해보세요~',
+        author: '네이버 방문자 리뷰'
+      },
+      {
+        tag: '깨끗해요, 뷰가 좋아요, 반려동물과 가기 좋아요',
+        text: '재작년에 처음 갔었는데 맘에 들어서 재방문 했어요~ 그때는 남편, 아이와 반려견 둘 데리고 갔었는데 2년사이 한 아이가 무지개다리를 건너고 이번에는 남은 반려견 한 아이 데리고 가족과 다녀왔네요~ 앞이 바다라 뷰도 좋고 간단한 조식도 나오고 반려견 동반 펜션이지만 깨끗해서 다음에 또 오고싶어요~ 무지개다리 건넌 첫째 강아지와의 추억도 생각나서 뭉클하기도 하고 행복하기도 한 여행이었습니다^^',
+        author: '네이버 방문자 리뷰'
+      }
     ];
 
     const galleryPhotos = {};
@@ -627,7 +646,10 @@
 
     function renderReview() {
       const item = REVIEWS[revIdx];
-      document.getElementById('rev-tag').textContent = item.tag;
+      const tags = item.tag.split(',').map(t => t.trim()).filter(Boolean);
+      document.getElementById('rev-tags').innerHTML = tags.map(t =>
+        `<span class="bg-sky-50 text-sky-700 text-xs font-bold px-3 py-1 rounded-full">${t}</span>`
+      ).join('');
       document.getElementById('rev-text').innerHTML = item.text;
       document.getElementById('rev-author').textContent = item.author;
       document.getElementById('rev-page').textContent = `${revIdx + 1} / ${REVIEWS.length}`;
