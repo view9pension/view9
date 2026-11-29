@@ -36,11 +36,12 @@
           <span class="hidden sm:inline-block text-xs text-sky-300 ml-1.5 font-medium">강화도 바닷가 앞</span>
         </div>
       </a>
-      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
         <a href="#rooms" class="hover:text-white transition">객실안내</a>
         <a href="#special" class="hover:text-white transition">바베큐·조식</a>
         <a href="#facilities" class="hover:text-white transition">부대시설</a>
-        <a href="#guide" class="hover:text-white transition">애견동반·이용안내</a>
+        <a href="#reviews" class="hover:text-white transition">투숙객 후기</a>
+        <a href="#guide" class="hover:text-white transition">이용안내</a>
         <a href="#location" class="hover:text-white transition">오시는 길</a>
       </nav>
       <div class="flex items-center gap-2">
@@ -155,6 +156,55 @@
 
       <!-- 부대시설 슬라이드 카드 그리드 -->
       <div id="facility-grid" class="grid grid-cols-1 md:grid-cols-2 gap-7"></div>
+    </div>
+  </section>
+
+  <!-- 실제 투숙객 후기 (자동 슬라이드 + 네이버 리뷰 전체보기 버튼) -->
+  <section id="reviews" class="max-w-4xl mx-auto px-4 pt-20">
+    <div class="text-center mb-10">
+      <span class="text-sky-700 font-bold text-sm tracking-wider">REAL REVIEWS</span>
+      <h2 class="text-3xl font-black text-slate-900 mt-1">실제 투숙객 후기</h2>
+      <p class="text-slate-600 text-sm mt-2">뷰나인 애견펜션을 다녀가신 보호자님들의 솔직한 네이버 방문자 리뷰입니다.</p>
+    </div>
+
+    <div id="review-card-box" class="bg-white border border-slate-200/80 rounded-3xl p-6 sm:p-10 shadow-sm">
+      <div class="min-h-[140px] flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <span id="rev-tag" class="bg-sky-50 text-sky-700 text-xs font-bold px-3 py-1 rounded-full">바베큐 설거지 FREE</span>
+            <span class="text-amber-400 text-sm font-bold tracking-tight">★★★★★</span>
+          </div>
+          <p id="rev-text" class="text-slate-700 text-sm sm:text-base leading-relaxed font-medium">리뷰입니다 1</p>
+        </div>
+        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-400">
+          <span id="rev-author" class="font-semibold text-slate-600">네이버 방문자 리뷰</span>
+          <span id="rev-page">1 / 4</span>
+        </div>
+      </div>
+
+      <!-- 하단 점 표시 & 좌우 이동 화살표 -->
+      <div class="flex items-center justify-between mt-5">
+        <div id="rev-dots" class="flex items-center gap-1.5"></div>
+        <div class="flex items-center gap-2">
+          <button onclick="moveReview(-1)" type="button"
+                  class="w-8 h-8 rounded-full border border-slate-200 hover:bg-slate-100 text-slate-700 font-bold flex items-center justify-center">
+            ‹
+          </button>
+          <button onclick="moveReview(1)" type="button"
+                  class="w-8 h-8 rounded-full border border-slate-200 hover:bg-slate-100 text-slate-700 font-bold flex items-center justify-center">
+            ›
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 네이버 리뷰 전체보기 바로가기 버튼 -->
+    <div class="text-center mt-6">
+      <a href="https://map.naver.com/p/entry/place/37485954?placePath=%2Freview" target="_blank" rel="noopener"
+         class="inline-flex items-center gap-2 bg-white border border-slate-300 hover:border-[#03C75A] text-slate-800 font-bold text-sm px-6 py-3.5 rounded-full shadow-sm transition">
+        <span class="w-5 h-5 rounded bg-[#03C75A] text-white font-black text-xs flex items-center justify-center">N</span>
+        <span>네이버 방문자 리뷰 전체보기 →</span>
+      </a>
     </div>
   </section>
 
@@ -376,6 +426,14 @@
       }
     ];
 
+    // 3. 투숙객 후기 설정 (아래 '리뷰입니다 1~4' 글자만 실제 후기로 바꿔주세요)
+    const REVIEWS = [
+      { tag: '바베큐 설거지 FREE', text: '리뷰입니다 1', author: '네이버 방문자 리뷰' },
+      { tag: '오션뷰 & 산책로', text: '리뷰입니다 2', author: '네이버 방문자 리뷰' },
+      { tag: '객실 청결 & 친절', text: '리뷰입니다 3', author: '네이버 방문자 리뷰' },
+      { tag: '조식 서비스', text: '리뷰입니다 4', author: '네이버 방문자 리뷰' }
+    ];
+
     const galleryPhotos = {};
     const galleryIndex = {};
     const galleryTitles = {};
@@ -466,6 +524,8 @@
         swipeId = e.target.id.replace('img-', '');
       } else if (e.target.closest('#photo-modal')) {
         swipeTargetType = 'modal';
+      } else if (e.target.closest('#review-card-box')) {
+        swipeTargetType = 'review';
       }
     }, { passive: true });
 
@@ -484,6 +544,8 @@
           slideGallery(swipeId, dir);
         } else if (swipeTargetType === 'modal') {
           slideModal(dir);
+        } else if (swipeTargetType === 'review') {
+          moveReview(dir);
         }
       }
     }, { passive: true });
@@ -556,6 +618,44 @@
       } else {
         copyTextSafe(url, '홈페이지 주소가 복사되었습니다.');
       }
+    }
+
+    // 후기 자동 슬라이드 제어
+    let revIdx = 0;
+    let revTimer = null;
+
+    function renderReview() {
+      const item = REVIEWS[revIdx];
+      document.getElementById('rev-tag').textContent = item.tag;
+      document.getElementById('rev-text').innerHTML = item.text;
+      document.getElementById('rev-author').textContent = item.author;
+      document.getElementById('rev-page').textContent = `${revIdx + 1} / ${REVIEWS.length}`;
+
+      const dotsEl = document.getElementById('rev-dots');
+      dotsEl.innerHTML = REVIEWS.map((_, i) => `
+        <button onclick="goReview(${i})" type="button"
+                class="h-2 rounded-full transition-all ${i === revIdx ? 'w-6 bg-sky-600' : 'w-2 bg-slate-300'}"></button>
+      `).join('');
+    }
+
+    function moveReview(dir) {
+      revIdx = (revIdx + dir + REVIEWS.length) % REVIEWS.length;
+      renderReview();
+      resetReviewTimer();
+    }
+
+    function goReview(index) {
+      revIdx = index;
+      renderReview();
+      resetReviewTimer();
+    }
+
+    function resetReviewTimer() {
+      clearInterval(revTimer);
+      revTimer = setInterval(() => {
+        revIdx = (revIdx + 1) % REVIEWS.length;
+        renderReview();
+      }, 4000);
     }
 
     function renderRoomCards(filter = 'all') {
@@ -701,6 +801,8 @@
 
     renderRoomCards('all');
     renderFacilityCards();
+    renderReview();
+    resetReviewTimer();
   </script>
 
   <!-- 카카오톡 실시간 문의 플로팅 버튼 -->
